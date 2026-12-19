@@ -1,0 +1,23 @@
+[package]
+name = "oledify"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
+global-hotkey = "0.11.0"
+log = "0.4.35"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+simplelog = "0.12.2"
+toml = "1.2.3"
+tray-icon = "0.28.0"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Devices_Display", "Win32_UI_WindowsAndMessaging", "Win32_UI_Magnification", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_Security", "Win32_UI_Shell", "Win32_System_Registry", "Win32_UI_ColorSystem", "Win32_System_Com", "Win32_UI_Input_KeyboardAndMouse"] }
+windows-core = "0.62"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"
